@@ -340,7 +340,7 @@ def download_tests(project, build, filter_envs=None, filter_suites=None, format_
 
     filters = {
         'count': ALL,
-        'fields': 'id,name,status,environment,suite,test_run,build',
+        'fields': 'id,name,short_name,status,environment,suite,test_run,build',
     }
 
     envs = None
