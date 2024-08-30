@@ -10,6 +10,7 @@ test:
   stage: test
   script:
     - env | sort
+    - pip install -r requirements-dev.txt
     - ./manage.py test
 
 
