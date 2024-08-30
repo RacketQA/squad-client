@@ -40,9 +40,12 @@ if [ "${TEST:-yes}" != "no" ]; then
     ./manage.py test
 fi
 
-# Build squad-client pip package and docker container
+# Check squad-client pip package build
 ./scripts/build "v$v"
 rm -rf build/ dist/ *.egg-info/
+
+# Check docker container build
+docker build -t squadproject/squad-client:$v .
 
 # Commit changes and push the new tag
 git commit --message "New release: ${v}" CHANGELOG.md squad_client/version.py || true

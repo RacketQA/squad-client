@@ -7,7 +7,7 @@ v="${tag:1}"
 
 # Build pip package
 rm -rf build/ dist/ *.egg-info/
-python3 setup.py sdist bdist_wheel
+python3 -m build
 
 # test
 tar=$(mktemp tar.XXXXXXXXX)
@@ -16,10 +16,7 @@ trap cleanup INT TERM EXIT
 cleanup() {
     rm -rf "$tar" "$git"
 }
-git ls-tree -r --name-only HEAD | grep -v '\.tar$' | sort > "$git"
+git ls-tree -r --name-only HEAD | grep -v '\(\.tar\|\.gitlab-ci.yml\)$' | sort > "$git"
 
-tar taf dist/squad-client-${v}.tar.gz | cut -d / -f 2- | grep -v '\(/$\|^$\|PKG-INFO\|egg-info\|\.pyc\|\.sqlite3\)' | sort > "$tar"
+tar taf dist/squad_client-${v}.tar.gz | cut -d / -f 2- | grep -v '\(/$\|^$\|PKG-INFO\|egg-info\|\.pyc\|\.sqlite3\)' | sort > "$tar"
 diff -u "$tar" "$git"
-
-# Build docker container
-docker build -t squadproject/squad-client:$v .
