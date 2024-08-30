@@ -1,3 +1,7 @@
+# 0.43
+
+This 0.43 contains minor fixes and it is the first one done via Gitlab-CI
+
 # 0.42
 
 This 0.42 release adds `cancel` function to individual test jobs
