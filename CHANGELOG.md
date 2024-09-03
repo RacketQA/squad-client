@@ -1,3 +1,7 @@
+# 0.43.2
+
+This 0.43.2 release fixes a missing dependency to release for pypi
+
 # 0.43.1
 
 This 0.43.1 release doesn't have any new features, it was rolled out to get
