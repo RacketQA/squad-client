@@ -1,3 +1,8 @@
+# 0.43.1
+
+This 0.43.1 release doesn't have any new features, it was rolled out to get
+a new squad-client release in pypi
+
 # 0.43
 
 This 0.43 contains minor fixes and it is the first one done via Gitlab-CI
