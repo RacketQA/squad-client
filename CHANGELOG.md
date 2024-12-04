@@ -1,3 +1,7 @@
+# 0.44
+
+This 0.44 release adds a new helper in utils.py
+
 # 0.43.2
 
 This 0.43.2 release fixes a missing dependency to release for pypi
