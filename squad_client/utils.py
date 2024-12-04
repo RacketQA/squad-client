@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 import json
 import re
 
@@ -45,3 +47,22 @@ def getid(url):
         pass
 
     return -1
+
+
+__data__ = defaultdict(dict)
+
+
+def get_or_fetch(klass, id):
+    global __data__
+
+    # id might be a squad.url/api/klass/<id>
+    if type(id) is str:
+        id = getid(id)
+
+    try:
+        return __data__[klass][id]
+    except KeyError:
+        pass
+
+    __data__[klass][id] = klass(id)
+    return __data__[klass][id]
