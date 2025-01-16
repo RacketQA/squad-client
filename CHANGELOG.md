@@ -1,3 +1,7 @@
+# 0.45
+
+This 0.45 release adds log to `download_tests` function in shortcuts.
+
 # 0.44
 
 This 0.44 release adds a new helper in utils.py
