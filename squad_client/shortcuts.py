@@ -1,6 +1,7 @@
 import logging
 import re
 from collections import defaultdict
+import base64
 
 from .core.models import ALL, Squad, Group, Project, Build, Environment, Test, Metric, MetricThreshold, TestRun, TestJob, Backend, SquadObjectException
 from .utils import split_build_url, first, split_group_project_slug, getid
@@ -340,7 +341,7 @@ def download_tests(project, build, filter_envs=None, filter_suites=None, format_
 
     filters = {
         'count': ALL,
-        'fields': 'id,name,short_name,status,environment,suite,test_run,build',
+        'fields': 'id,name,short_name,status,environment,suite,test_run,build,log',
     }
 
     envs = None
@@ -366,6 +367,10 @@ def download_tests(project, build, filter_envs=None, filter_suites=None, format_
         test.environment = all_environments[getid(test.environment)]
         test.suite = all_suites[getid(test.suite)]
         test.test_run = all_testruns[getid(test.test_run)]
+        if not test.log:
+            test.log = "None"
+        str_encode = test.log.encode('utf-8')
+        test.log_b64 = base64.b64encode(str_encode)
         output.append(format_string.format(test=test))
 
     output.sort()
